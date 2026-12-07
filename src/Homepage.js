@@ -1,10 +1,41 @@
-export function renderHomepage(element) {
+export function renderHomepage(element, tracksArray = []) {
+  function renderTracksList(container) {
+    if (!container) return;
+
+    if (tracksArray.length === 0) {
+      container.innerHTML = '<p>No tracks shared yet.</p>';
+      return;
+    }
+
+    container.innerHTML = tracksArray.map(track => `
+      <div class="track-card">
+        ${track.coverUrl ? `<img src="${track.coverUrl}" alt="${track.album} cover" class="album-cover" />` : ''}
+        <div><strong>${track.title}</strong></div>
+        <div>By: ${track.artist}</div>
+        <div>From: ${track.album}</div>
+        <div>Genre: ${track.genre}</div>
+        ${track.audioUrl ? `<audio controls src="${track.audioUrl}"></audio>` : ''}
+      </div>
+    `).join('');
+  }
+
   element.innerHTML = `
-  <div class="homepage-container">
-    <div class="homepage-card">
-      <h1>Welcome to Kevin's Music Share! 🎵</h1>
-      <p>Here you can upload and share your favorite songs!</p>
+    <div class="homepage-container">
+      <div class="homepage-card">
+        <h1>Welcome to Kevin's Music Share! 🎵</h1>
+        <p>Here you can upload and share your favorite songs!</p>
+      </div>
+      <section class="homepage-feed">
+        <h2>Shared Tracks</h2>
+        <div id="homepage-live-feed"></div>
+      </section>
     </div>
-  </div>
   `;
+
+  const feedContainer = element.querySelector('#homepage-live-feed');
+  renderTracksList(feedContainer);
+
+  return {
+    refresh: () => renderTracksList(element.querySelector('#homepage-live-feed'))
+  };
 }

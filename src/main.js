@@ -22,19 +22,21 @@ function renderLayout() {
     <div id="tab-content"></div>
   `
 
-  const contentDiv = document.querySelector('#tab-content')
-  renderHomepage(contentDiv)
+const contentDiv = document.querySelector('#tab-content')
+  const homeTab = document.querySelector('#home-tab')
+  switchActiveTab(homeTab)
+  renderHomepage(contentDiv, sharedTracks)
 
-  document.querySelector('#home-tab').addEventListener('click', (e) => {
+  homeTab.addEventListener('click', (e) => {
     switchActiveTab(e.target)
-    renderHomepage(contentDiv)
+    renderHomepage(contentDiv, sharedTracks)
   })
 
   document.querySelector('#share-tab').addEventListener('click', (e) => {
     switchActiveTab(e.target)
-    renderShareMusic(contentDiv, sharedTracks) 
+    renderShareMusic(contentDiv, sharedTracks)
   })
-
+  
   const signupBtn = document.querySelector('#signup-btn')
   if (signupBtn) {
     signupBtn.addEventListener('click', () => {
