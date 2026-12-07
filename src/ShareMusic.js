@@ -1,11 +1,14 @@
  function formData(form) {
-  const data = form.querySelector('#music-file')?.files?.[0] ?? null;
+  const audioFile = form.querySelector('#music-file')?.files?.[0] ?? null;
+  const albumFile = form.querySelector('#album-file')?.files?.[0] ?? null;
+
   return {
     title: form.querySelector('#song-title').value,
     artist: form.querySelector('#artist-name').value,
     album: form.querySelector('#album-name').value,
     genre: form.querySelector('#genre-name').value,
-    audioFile: data
+    audioFile: audioFile,
+    albumFile: albumFile
   };
  }
 
@@ -22,9 +25,10 @@
 
     feedContainer.innerHTML = tracksArray.map(track => `
       <div class="track-card">
+      ${track.coverUrl ? `<img src="${track.coverUrl}" alt="${track.album} cover" class="album-cover" />` : ''}
         <div><strong>${track.title}</strong></div>
-        <div>by ${track.artist}</div>
-        <div>from ${track.album}</div>
+        <div>By: ${track.artist}</div>
+        <div>From: ${track.album}</div>
         <div>Genre: ${track.genre}</div>
         ${track.audioUrl ? `<audio controls src="${track.audioUrl}"></audio>` : ''}
       </div>
@@ -55,6 +59,11 @@
       </div>
 
       <div>
+        <label for="album-file">Album Cover Image (.jpg, .png, etc.)</label>
+        <input type="file" id="album-file" accept="image/*" />
+      </div>
+
+      <div>
         <label for="music-file">Audio File (.mp3, .wav, etc.)</label>
         <input type="file" id="music-file" accept="audio/*" required />
       </div>
@@ -76,9 +85,10 @@
     form.addEventListener('submit', (e) => {
         e.preventDefault();
 
-        const { title, artist, album, genre, audioFile } = formData(form);
+        const { title, artist, album, genre, audioFile, albumFile } = formData(form);
         const uploadedFile = audioFile;
         const audioUrl = uploadedFile ? URL.createObjectURL(uploadedFile) : null;
+        const albumUrl = albumFile ? URL.createObjectURL(albumFile) : null;
 
         const newTrack = {
             title: title,
@@ -86,11 +96,17 @@
             album: album,
             genre: genre,
             audioUrl: audioUrl,
-            uploadedFile: uploadedFile
+            uploadedFile: uploadedFile,
+            coverUrl: albumUrl,
+            albumFile: albumFile
         };
 
         tracksArray.push(newTrack);
         updateFeedDisplay();
+
+        if (typeof onTrackAdded === 'function') {
+      onTrackAdded(newTrack);
+    }
 
         statusMsg.innerHTML = `Added Track Successfully "${newTrack.title}"!`;
         form.reset();
@@ -100,5 +116,3 @@
         }, 3000);
     });
 }
-
-//random commit to showcase merge/pull request for video

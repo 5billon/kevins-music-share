@@ -53,11 +53,12 @@ body {
 }
 
 .homepage-container {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 40px;
-    box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 40px;
+  box-sizing: border-box;
 }
 
 .homepage-card {
@@ -69,6 +70,12 @@ body {
     text-align: center;
     max-width: 800px;
     width: 100%;
+}
+
+.homepage-feed {
+  width: 100%;
+  max-width: 800px;
+  box-sizing: border-box;
 }
 
 .homepage-card h1 {
@@ -173,3 +180,36 @@ h2 {
 #music-form button:active {
   transform: scale(0.99);
 }
+
+.album-cover {
+  width: 256px;
+  height: 256px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.track-card audio {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.track-card {
+  background-color: #add8e6;
+  color: #1a365d;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+#homepage-live-feed,
+#live-feed {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
