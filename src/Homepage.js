@@ -40,34 +40,7 @@
 //   };
 // }
 
-function readTrackFormData(form) {
-  const audioFile = form.querySelector('#music-file')?.files?.[0] ?? null;
-  const albumFile = form.querySelector('#album-file')?.files?.[0] ?? null;
-
-  return {
-    title: form.querySelector('#song-title')?.value.trim() ?? '',
-    artist: form.querySelector('#artist-name')?.value.trim() ?? '',
-    album: form.querySelector('#album-name')?.value.trim() ?? '',
-    genre: form.querySelector('#genre-name')?.value.trim() ?? '',
-    audioFile,
-    albumFile
-  };
-}
-
-function buildTrackItem({ title, artist, album, genre, audioFile, albumFile }) {
-  return {
-    title,
-    artist,
-    album,
-    genre,
-    uploadedFile: audioFile,
-    albumFile,
-    audioUrl: audioFile ? URL.createObjectURL(audioFile) : null,
-    coverUrl: albumFile ? URL.createObjectURL(albumFile) : null
-  };
-}
-
-function createTrackCardMarkup(track) {
+function createTrackCard(track) {
   return `
     <div class="track-card">
       ${track.coverUrl ? `<img src="${track.coverUrl}" alt="${track.album} cover" class="album-cover" />` : ''}
@@ -88,7 +61,7 @@ function renderTracksCollection(container, tracksArray) {
     return;
   }
 
-  container.innerHTML = tracksArray.map(createTrackCardMarkup).join('');
+  container.innerHTML = tracksArray.map(createTrackCard).join('');
 }
 
 function Homepage(element) {
